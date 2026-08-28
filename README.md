@@ -16,11 +16,7 @@
 
 **A unified AI framework combining clinical data, MRI scans, biomarkers, and longitudinal temporal modeling to predict both current disease state and future disease trajectories.**
 
-<br/>
 
-[![Watch Full Project Demo](https://img.youtube.com/vi/J1eA6TE1r8I/maxresdefault.jpg)](https://youtu.be/J1eA6TE1r8I?si=zeuuYOkh5rjfdig2)
-
-<br/>
 
 </div>
 
@@ -193,16 +189,7 @@ The web interface will start automatically at `http://localhost:3000`, connectin
 
 ---
 
-## 👥 Authors
 
-> 🎓 **Sardar Patel Institute of Technology** — Major Project
-
-| Name | Role |
-|------|------|
-| **Ria Talsania** | Co-Author |
-| **Mihit Singasane** | Co-Author |
-| **Ved Thakker** | Co-Author |
-| **Prof. Swapnali Kurhade** | Project Guide |
 
 ---
 
