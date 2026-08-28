@@ -132,8 +132,8 @@ This project consists of a **Next.js** frontend (`client`) and a **FastAPI** bac
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/Alzheimer-s-mulimodal-disease-prediction.git
-cd Alzheimer-s-mulimodal-disease-prediction
+git clone https://github.com/your-username/Alzheimers_disease_prediction.git
+cd Alzheimers_disease_prediction
 ```
 
 ### 2. Run the FastAPI Server (Backend)
