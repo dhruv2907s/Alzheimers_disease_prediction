@@ -7,12 +7,19 @@ from groq import Groq
 
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+def _get_groq_client() -> Groq:
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is not configured on the backend.")
+    return Groq(api_key=api_key)
 
 
 class MedicalBloodReportExtractor:
-    def __init__(self, model_name="meta-llama/llama-4-scout-17b-16e-instruct"):
-        self.model_name = model_name
+    def __init__(self, model_name=None):
+        self.model_name = model_name or os.getenv(
+            "GROQ_OCR_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct"
+        )
 
     def encode_file_bytes(self, file_bytes: bytes) -> str:
         """Convert file bytes -> base64 string"""
@@ -59,6 +66,7 @@ JSON FORMAT:
 """
 
         # Call Groq Vision model
+        client = _get_groq_client()
         response = client.chat.completions.create(
             model=self.model_name,
             messages=[

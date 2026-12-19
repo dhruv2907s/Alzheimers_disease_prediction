@@ -1,8 +1,8 @@
 import pathlib
 import os
 # Fix for Linux-trained model loaded on Windows
-temp = pathlib.PosixPath
-pathlib.PosixPath = pathlib.WindowsPath
+if os.name == "nt":
+    pathlib.PosixPath = pathlib.WindowsPath
 
 from fastai.vision.all import *
 

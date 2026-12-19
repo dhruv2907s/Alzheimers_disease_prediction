@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const VISIT_MONTHS = [0, 6, 12, 24, 36, 48, 60, 72, 78, 84];
 const CDGLOBAL_OPTIONS = [0, 0.5, 1, 2, 3];
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
 interface Visit {
   visit_month: number;

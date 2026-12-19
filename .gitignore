@@ -1,0 +1,14 @@
+.env
+.env.*
+!**/.env.example
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+node_modules/
+client/node_modules/
+client/.next/
+client/out/
+client/next-env.d.ts
+client/tsconfig.tsbuildinfo

@@ -8,20 +8,38 @@ from ml.ocr.final_run import MedicalBloodReportExtractor
 from ml.lstm_model.predict import predict_diagnosis
 from PIL import Image
 import io
+import os
 from typing import List
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 
 extractor = MedicalBloodReportExtractor()
 
-app = FastAPI()
+def _parse_allowed_origins() -> list[str]:
+    raw = os.getenv("ALLOWED_ORIGINS", "").strip()
+    if not raw:
+        return ["*"]
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+allowed_origins = _parse_allowed_origins()
+
+app = FastAPI(title="Alzheimer's Disease Prediction API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   # or put "http://localhost:5173" if you want restricted access
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials=allowed_origins != ["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "service": "alzheimers-prediction-api",
+        "groq_key_configured": bool(os.getenv("GROQ_API_KEY", "").strip()),
+    }
 
 
 @app.post("/alele")

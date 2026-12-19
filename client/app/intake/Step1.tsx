@@ -418,8 +418,7 @@ export default function Step1({ next }: Props) {
                       <div className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 font-bold shadow-lg">
                         {getLabel(
                           metric,
-                          d[metric.id as keyof Demographics] ??
-                            metric.min
+                          Number(d[metric.id as keyof Demographics] ?? metric.min)
                         )}
                       </div>
                     </div>
